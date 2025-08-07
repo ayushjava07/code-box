@@ -1,18 +1,14 @@
-import React from 'react'
-import usePing from './hooks/apis/queries/usePing'
+import React from "react";
+import { Route, Routes } from "react-router-dom";
+import CreateProjects from "./pages/CreateProjects";
 
 const App = () => {
-  const {data,isLoading}=usePing();
-  if(isLoading){
-    return(
-      <div>
-        <h1>loading</h1>
-      </div>
-    )
-  }
-  if(data){return (
-    <div>{data.message}</div>
-  )}
-}
+  return (
+    <Routes>
+      <Route path="/" element={<CreateProjects/>}>
+      </Route>
+    </Routes>
+  );
+};
 
-export default App
+export default App;
